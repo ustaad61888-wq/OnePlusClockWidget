@@ -25,15 +25,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Setup Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
       - name: Extract project
-        run: unzip -q OnePlusClockWidget-Android-Project.zip -d extracted
+        run: |
+          unzip -q OnePlusClockWidget-Android-Project.zip -d extracted
 
       - name: Build APK
         working-directory: extracted/OnePlusClockWidget
